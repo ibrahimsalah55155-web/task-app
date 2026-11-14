@@ -1,0 +1,6 @@
+{
+  "name": "osint-reel",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "0.160.0" }
+}

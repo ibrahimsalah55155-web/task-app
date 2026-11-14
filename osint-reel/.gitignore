@@ -1,0 +1,6 @@
+node_modules/
+build/frames/
+build/*.log
+build/mix.wav
+audio/music.wav
+audio/sfx.wav

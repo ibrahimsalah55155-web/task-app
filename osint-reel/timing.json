@@ -1,0 +1,121 @@
+[
+ {
+  "scene": 1,
+  "text": "Imagine finding a photo online.",
+  "start": 0.133,
+  "end": 2.189,
+  "speed": 1.16
+ },
+ {
+  "scene": 1,
+  "text": "No location, no context, no clues at first glance.",
+  "start": 2.45,
+  "end": 5.634,
+  "speed": 1.16
+ },
+ {
+  "scene": 1,
+  "text": "Could you uncover the story behind it?",
+  "start": 5.894,
+  "end": 7.867,
+  "speed": 1.16
+ },
+ {
+  "scene": 2,
+  "text": "That's where OSINT comes in:",
+  "start": 8.13,
+  "end": 9.722,
+  "speed": 1.1
+ },
+ {
+  "scene": 2,
+  "text": "Open Source Intelligence.",
+  "start": 9.927,
+  "end": 11.599,
+  "speed": 1.1
+ },
+ {
+  "scene": 2,
+  "text": "It's the process of analyzing information anyone can legally access.",
+  "start": 11.856,
+  "end": 15.87,
+  "speed": 1.1
+ },
+ {
+  "scene": 3,
+  "text": "First, trace the image back to its original source.",
+  "start": 16.42,
+  "end": 19.314,
+  "speed": 1.0
+ },
+ {
+  "scene": 3,
+  "text": "When was it published, and where did it first appear?",
+  "start": 19.944,
+  "end": 22.564,
+  "speed": 1.0
+ },
+ {
+  "scene": 4,
+  "text": "Then inspect the details:",
+  "start": 24.209,
+  "end": 25.89,
+  "speed": 1.0
+ },
+ {
+  "scene": 4,
+  "text": "street signs, buildings, terrain, even the direction of shadows.",
+  "start": 26.279,
+  "end": 30.123,
+  "speed": 1.0
+ },
+ {
+  "scene": 4,
+  "text": "Small visual clues can reveal surprising connections.",
+  "start": 30.592,
+  "end": 33.791,
+  "speed": 1.0
+ },
+ {
+  "scene": 5,
+  "text": "Next, cross-check those clues against public maps, satellite imagery, and independent sources.",
+  "start": 34.42,
+  "end": 40.077,
+  "speed": 1.0
+ },
+ {
+  "scene": 5,
+  "text": "Look for evidence that matches, and evidence that doesn't.",
+  "start": 40.707,
+  "end": 43.653,
+  "speed": 1.0
+ },
+ {
+  "scene": 6,
+  "text": "But remember: one clue isn't proof.",
+  "start": 45.344,
+  "end": 47.498,
+  "speed": 1.0
+ },
+ {
+  "scene": 6,
+  "text": "Photos can be cropped, timestamps can mislead, and even convincing patterns can be wrong.",
+  "start": 48.128,
+  "end": 53.457,
+  "speed": 1.0
+ },
+ {
+  "scene": 7,
+  "text": "OSINT isn't hacking.",
+  "start": 54.141,
+  "end": 55.732,
+  "speed": 1.0
+ },
+ {
+  "scene": 7,
+  "text": "It's asking smarter questions, and verifying before you believe.",
+  "start": 56.154,
+  "end": 59.859,
+  "speed": 1.0
+ }
+]

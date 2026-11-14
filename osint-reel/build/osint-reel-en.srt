@@ -1,0 +1,124 @@
+1
+00:00:00,133 --> 00:00:02,400
+Imagine finding a photo online.
+
+2
+00:00:02,450 --> 00:00:04,130
+No location, no context,
+
+3
+00:00:04,180 --> 00:00:05,844
+no clues at first glance.
+
+4
+00:00:05,894 --> 00:00:07,950
+Could you uncover the story behind it?
+
+5
+00:00:08,130 --> 00:00:09,877
+That's where OSINT comes in:
+
+6
+00:00:09,927 --> 00:00:11,806
+Open Source Intelligence.
+
+7
+00:00:11,856 --> 00:00:13,370
+It's the process of analyzing
+
+8
+00:00:13,420 --> 00:00:15,950
+information anyone can legally access.
+
+9
+00:00:16,420 --> 00:00:17,880
+First, trace the image back to
+
+10
+00:00:17,930 --> 00:00:19,894
+its original source.
+
+11
+00:00:19,944 --> 00:00:21,040
+When was it published,
+
+12
+00:00:21,090 --> 00:00:23,164
+and where did it first appear?
+
+13
+00:00:24,209 --> 00:00:26,229
+Then inspect the details:
+
+14
+00:00:26,279 --> 00:00:28,360
+street signs, buildings, terrain,
+
+15
+00:00:28,410 --> 00:00:30,542
+even the direction of shadows.
+
+16
+00:00:30,592 --> 00:00:32,150
+Small visual clues can reveal
+
+17
+00:00:32,200 --> 00:00:33,950
+surprising connections.
+
+18
+00:00:34,420 --> 00:00:35,620
+Next, cross-check those clues
+
+19
+00:00:35,670 --> 00:00:37,320
+against public maps,
+
+20
+00:00:37,370 --> 00:00:38,610
+satellite imagery,
+
+21
+00:00:38,660 --> 00:00:40,657
+and independent sources.
+
+22
+00:00:40,707 --> 00:00:42,410
+Look for evidence that matches,
+
+23
+00:00:42,460 --> 00:00:44,253
+and evidence that doesn't.
+
+24
+00:00:45,344 --> 00:00:48,078
+But remember: one clue isn't proof.
+
+25
+00:00:48,128 --> 00:00:49,400
+Photos can be cropped,
+
+26
+00:00:49,450 --> 00:00:51,130
+timestamps can mislead,
+
+27
+00:00:51,180 --> 00:00:52,660
+and even convincing
+
+28
+00:00:52,710 --> 00:00:53,950
+patterns can be wrong.
+
+29
+00:00:54,141 --> 00:00:56,104
+OSINT isn't hacking.
+
+30
+00:00:56,154 --> 00:00:57,930
+It's asking smarter questions,
+
+31
+00:00:57,980 --> 00:00:59,950
+and verifying before you believe.
+

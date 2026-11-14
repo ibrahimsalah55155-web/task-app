@@ -1,0 +1,219 @@
+[
+ {
+  "scene": 1,
+  "text": "Imagine finding a photo online.",
+  "start": 0.133,
+  "end": 2.189,
+  "hold": 2.4
+ },
+ {
+  "scene": 1,
+  "text": "No location, no context,",
+  "start": 2.45,
+  "end": 4.18,
+  "hold": 4.13
+ },
+ {
+  "scene": 1,
+  "text": "no clues at first glance.",
+  "start": 4.18,
+  "end": 5.634,
+  "hold": 5.844
+ },
+ {
+  "scene": 1,
+  "text": "Could you uncover the story behind it?",
+  "start": 5.894,
+  "end": 7.867,
+  "hold": 7.95
+ },
+ {
+  "scene": 2,
+  "text": "That's where OSINT comes in:",
+  "start": 8.13,
+  "end": 9.722,
+  "hold": 9.877
+ },
+ {
+  "scene": 2,
+  "text": "Open Source Intelligence.",
+  "start": 9.927,
+  "end": 11.599,
+  "hold": 11.806
+ },
+ {
+  "scene": 2,
+  "text": "It's the process of analyzing",
+  "start": 11.856,
+  "end": 13.42,
+  "hold": 13.37
+ },
+ {
+  "scene": 2,
+  "text": "information anyone can legally access.",
+  "start": 13.42,
+  "end": 15.87,
+  "hold": 15.95
+ },
+ {
+  "scene": 3,
+  "text": "First, trace the image back to",
+  "start": 16.42,
+  "end": 17.93,
+  "hold": 17.88
+ },
+ {
+  "scene": 3,
+  "text": "its original source.",
+  "start": 17.93,
+  "end": 19.314,
+  "hold": 19.894
+ },
+ {
+  "scene": 3,
+  "text": "When was it published,",
+  "start": 19.944,
+  "end": 21.09,
+  "hold": 21.04
+ },
+ {
+  "scene": 3,
+  "text": "and where did it first appear?",
+  "start": 21.09,
+  "end": 22.564,
+  "hold": 23.164
+ },
+ {
+  "scene": 4,
+  "text": "Then inspect the details:",
+  "start": 24.209,
+  "end": 25.89,
+  "hold": 26.229
+ },
+ {
+  "scene": 4,
+  "text": "street signs, buildings, terrain,",
+  "start": 26.279,
+  "end": 28.41,
+  "hold": 28.36
+ },
+ {
+  "scene": 4,
+  "text": "even the direction of shadows.",
+  "start": 28.41,
+  "end": 30.123,
+  "hold": 30.542
+ },
+ {
+  "scene": 4,
+  "text": "Small visual clues can reveal",
+  "start": 30.592,
+  "end": 32.2,
+  "hold": 32.15
+ },
+ {
+  "scene": 4,
+  "text": "surprising connections.",
+  "start": 32.2,
+  "end": 33.791,
+  "hold": 33.95
+ },
+ {
+  "scene": 5,
+  "text": "Next, cross-check those clues",
+  "start": 34.42,
+  "end": 35.67,
+  "hold": 35.62
+ },
+ {
+  "scene": 5,
+  "text": "against public maps,",
+  "start": 35.67,
+  "end": 37.37,
+  "hold": 37.32
+ },
+ {
+  "scene": 5,
+  "text": "satellite imagery,",
+  "start": 37.37,
+  "end": 38.66,
+  "hold": 38.61
+ },
+ {
+  "scene": 5,
+  "text": "and independent sources.",
+  "start": 38.66,
+  "end": 40.077,
+  "hold": 40.657
+ },
+ {
+  "scene": 5,
+  "text": "Look for evidence that matches,",
+  "start": 40.707,
+  "end": 42.46,
+  "hold": 42.41
+ },
+ {
+  "scene": 5,
+  "text": "and evidence that doesn't.",
+  "start": 42.46,
+  "end": 43.653,
+  "hold": 44.253
+ },
+ {
+  "scene": 6,
+  "text": "But remember: one clue isn't proof.",
+  "start": 45.344,
+  "end": 47.498,
+  "hold": 48.078
+ },
+ {
+  "scene": 6,
+  "text": "Photos can be cropped,",
+  "start": 48.128,
+  "end": 49.45,
+  "hold": 49.4
+ },
+ {
+  "scene": 6,
+  "text": "timestamps can mislead,",
+  "start": 49.45,
+  "end": 51.18,
+  "hold": 51.13
+ },
+ {
+  "scene": 6,
+  "text": "and even convincing",
+  "start": 51.18,
+  "end": 52.71,
+  "hold": 52.66
+ },
+ {
+  "scene": 6,
+  "text": "patterns can be wrong.",
+  "start": 52.71,
+  "end": 53.457,
+  "hold": 53.95
+ },
+ {
+  "scene": 7,
+  "text": "OSINT isn't hacking.",
+  "start": 54.141,
+  "end": 55.732,
+  "hold": 56.104
+ },
+ {
+  "scene": 7,
+  "text": "It's asking smarter questions,",
+  "start": 56.154,
+  "end": 57.98,
+  "hold": 57.93
+ },
+ {
+  "scene": 7,
+  "text": "and verifying before you believe.",
+  "start": 57.98,
+  "end": 59.859,
+  "hold": 59.95
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "duration": 60,
+  "fps": 30,
+  "scenes": [
+    {"id": 1, "start": 0,  "end": 8,  "phrases": ["Imagine finding a photo online.", "No location, no context, no clues at first glance.", "Could you uncover the story behind it?"]},
+    {"id": 2, "start": 8,  "end": 16, "phrases": ["That's where OSINT comes in:", "Open Source Intelligence.", "It's the process of analyzing information anyone can legally access."]},
+    {"id": 3, "start": 16, "end": 24, "phrases": ["First, trace the image back to its original source.", "When was it published, and where did it first appear?"]},
+    {"id": 4, "start": 24, "end": 34, "phrases": ["Then inspect the details:", "street signs, buildings, terrain, even the direction of shadows.", "Small visual clues can reveal surprising connections."]},
+    {"id": 5, "start": 34, "end": 45, "phrases": ["Next, cross-check those clues against public maps, satellite imagery, and independent sources.", "Look for evidence that matches, and evidence that doesn't."]},
+    {"id": 6, "start": 45, "end": 54, "phrases": ["But remember: one clue isn't proof.", "Photos can be cropped, timestamps can mislead, and even convincing patterns can be wrong."]},
+    {"id": 7, "start": 54, "end": 60, "phrases": ["OSINT isn't hacking.", "It's asking smarter questions, and verifying before you believe."]}
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OSINT Reel</title>
+<style>
+  @font-face { font-family: Plex; src: url(fonts/plex-latin-400.woff2) format('woff2'); font-weight: 400; }
+  @font-face { font-family: Plex; src: url(fonts/plex-latin-500.woff2) format('woff2'); font-weight: 500; }
+  @font-face { font-family: Plex; src: url(fonts/plex-latin-600.woff2) format('woff2'); font-weight: 600; }
+  @font-face { font-family: Plex; src: url(fonts/plex-latin-700.woff2) format('woff2'); font-weight: 700; }
+  :root { --teal: #3ee6d2; --amber: #ffb54a; --red: #ff4d5e; --ink: #eaf2f8; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #04070c; }
+  #stage { position: absolute; inset: 0; }
+  canvas { display: block; }
+  .ov { position: absolute; inset: 0; pointer-events: none; }
+  #vignette { background: radial-gradient(ellipse 85% 65% at 50% 45%, transparent 55%, rgba(0,0,0,.72) 100%); }
+  #grain { opacity: .07; mix-blend-mode: overlay; background-size: 256px 256px; }
+  #fade { background: #000; opacity: 0; }
+  #streak { opacity: 0; background: linear-gradient(180deg, transparent 47%, rgba(140,255,240,.85) 50%, transparent 53%); filter: blur(2px); }
+  #chapter { position: absolute; top: 190px; left: 0; right: 0; text-align: center; font: 500 26px/1 Plex, sans-serif;
+    letter-spacing: .42em; color: var(--teal); text-transform: uppercase; }
+  #chapter b { color: var(--ink); font-weight: 600; }
+  #headline { position: absolute; top: 238px; left: 70px; right: 70px; text-align: center; font: 700 64px/1.08 Plex, sans-serif;
+    letter-spacing: .04em; color: var(--ink); text-transform: uppercase; text-shadow: 0 4px 30px rgba(0,0,0,.8); }
+  #headline em { font-style: normal; color: var(--amber); }
+  #cap { position: absolute; left: 80px; right: 80px; top: 1400px; display: flex; justify-content: center; }
+  #cap span { display: inline-block; padding: 18px 34px 22px; border-radius: 22px; background: rgba(4,9,16,.62);
+    box-shadow: 0 0 0 1.5px rgba(62,230,210,.25) inset; backdrop-filter: blur(8px);
+    font: 600 56px/1.2 Plex, sans-serif; color: #fff; text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  #cap em { font-style: normal; color: var(--amber); }
+  .lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 30px/1 Plex, sans-serif;
+    letter-spacing: .14em; color: var(--ink); text-transform: uppercase; padding: 12px 18px; border-radius: 10px;
+    background: rgba(4,10,18,.72); border: 2px solid rgba(62,230,210,.7); text-shadow: 0 0 12px rgba(62,230,210,.5); }
+  .lbl small { display: block; margin-top: 8px; font: 500 22px/1 "DejaVu Sans Mono", monospace; letter-spacing: .06em; color: var(--teal); }
+  .lbl.amber { border-color: rgba(255,181,74,.85); } .lbl.amber small { color: var(--amber); }
+  .lbl.red { border-color: rgba(255,77,94,.9); text-shadow: 0 0 12px rgba(255,77,94,.6); } .lbl.red small { color: var(--red); }
+  .lbl.green { border-color: rgba(110,240,140,.9); } .lbl.green small { color: #7ff09a; }
+  .lbl.plain { background: none; border: none; padding: 0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div class="ov" id="labels"></div>
+<div class="ov" id="vignette"></div>
+<div class="ov" id="grain"></div>
+<div id="chapter"></div>
+<div id="headline"></div>
+<div id="cap"></div>
+<div class="ov" id="streak"></div>
+<div class="ov" id="fade"></div>
+<script type="module" src="scenes/main.js"></script>
+</body>
+</html>
