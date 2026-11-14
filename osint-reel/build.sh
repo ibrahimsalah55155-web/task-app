@@ -14,6 +14,6 @@ ffmpeg -hide_banner -loglevel error -y \
        atrim=0:60,apad=whole_dur=60[out]" -map "[out]" -c:a pcm_s16le build/mix.wav
 [ "${1:-}" = audio ] && exit 0
 ffmpeg -hide_banner -loglevel error -y -framerate 30 -i build/frames/f%05d.jpg -i build/mix.wav \
-  -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -r 30 -vf "scale=1080:1920,setsar=1" \
+  -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -profile:v high -r 30 -vf "scale=1080:1920,setsar=1" \
   -c:a aac -b:a 256k -ar 48000 -t 60 -movflags +faststart build/osint-reel-en.mp4
 echo done

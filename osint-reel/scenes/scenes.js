@@ -160,7 +160,7 @@ export function scene3() {
       L.put(found, V(0, -.95, ZEND), cam, win(t, STOP, 7.95, .25, .3), 0, -10);
       L.put(where, V(0, 1.75, ZEND), cam, win(t, STOP + .2, 7.95, .25, .3), 0, -60);
       L.put(q1, V(-1.3, 1.9, ZEND), cam, win(t, 3.6, STOP, .2, .25), 0, 0, 1.6);
-      L.put(q2, V(1.3, -1.35, ZEND), cam, win(t, 4.6, STOP, .2, .25), 0, 0, 1.6);
+      L.put(q2, V(1.2, 1.2, ZEND), cam, win(t, 4.6, STOP, .2, .25), 0, 0, 1.6);
     } };
 }
 
@@ -375,7 +375,7 @@ export function scene7(ctx) {
     update(t, cam) {
       d.userData.update(t + 54);
       const up = ease(clamp((t - 1.9) / 1.1));
-      word.position.set(0, lerp(.9, 2.25, up), 0); word.scale.setScalar(lerp(1, .9, up));
+      word.position.set(0, lerp(.9, 1.85, up), 0); word.scale.setScalar(lerp(1, .9, up));
       word.userData.parts.forEach((m, i) => { m.position.x = m.userData.home; m.position.y = Math.sin(t * 2 + i) * .03; m.rotation.y = Math.sin(t * 1.4 + i * .6) * .12; });
       hack.position.set(0, -.25, .2); hack.material.opacity = win(t, .25, 2.2, .3, .35);
       strike.position.set(0, -.25, .25); const sk = ease(clamp((t - .9) / .35)); strike.scale.x = Math.max(.001, sk); strike.position.x = -1.05 * (1 - sk); strike.material.opacity = win(t, .9, 2.2, .05, .35);
