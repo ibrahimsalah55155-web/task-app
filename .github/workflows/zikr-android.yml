@@ -32,6 +32,13 @@ jobs:
 
       # The ubuntu runner already ships the Android SDK (ANDROID_HOME is set).
 
+      - name: Check the version is the same everywhere
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          grep -q "APP_VERSION = '$V'" www/js/version.js || { echo "www/js/version.js is not $V"; exit 1; }
+          grep -q "VERSION = '$V'" www/sw.js || { echo "www/sw.js is not $V"; exit 1; }
+
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
 
@@ -43,6 +50,13 @@ jobs:
           cp -r android-res/. android/app/src/main/res/
           mkdir -p android/app/src/main/res/raw
           cp www/sounds/*.ogg android/app/src/main/res/raw/
+
+      - name: Version number inside the APK
+        run: |
+          IFS=. read -r MA MI PA <<< "$VERSION"
+          CODE=$((MA * 10000 + MI * 100 + PA))
+          sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$VERSION\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
 
       - name: Copy web app into Android project
         run: npx cap sync android
@@ -70,6 +84,9 @@ jobs:
           gh release delete zikr-apk-latest --yes --cleanup-tag || true
           gh release create zikr-apk-latest zikr.apk \
             --target "$GITHUB_SHA" \
-            --title "ذكر - أحدث نسخة أندرويد" \
-            --notes "حمّل zikr.apk من هنا وافتحه على الموبايل لتثبيت التطبيق. النسخة من: ${GITHUB_SHA::7}" \
+            --title "ذكر $VERSION - أحدث نسخة أندرويد" \
+            --notes "حمّل zikr.apk من هنا وافتحه على الموبايل لتثبيت التطبيق.
+
+          version: $VERSION
+          build: ${GITHUB_SHA::7}" \
             --latest=false

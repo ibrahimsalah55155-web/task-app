@@ -112,6 +112,10 @@ button:disabled { cursor: default; opacity: .35; }
 .ring-text b { font-size: 22px; }
 .ring-text span { font-size: 11px; color: #E2D2BF; }
 
+.update { width: 100%; display: flex; align-items: center; gap: 12px; text-align: start; margin-top: 12px; padding: 12px 14px; border-radius: var(--r);
+  background: var(--green-soft); border: 1px solid color-mix(in srgb, var(--green) 40%, var(--line)); color: var(--text); }
+.update > .ic { color: var(--green); }
+
 /* ---------- week strip ---------- */
 .week { margin: 14px 0 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; box-shadow: var(--shadow); }
 .week-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }

@@ -1,5 +1,6 @@
 import { prayerTimes, METHODS, CITIES } from './praytimes.js';
 import { ADHKAR } from './adhkar.js';
+import { APP_VERSION, REPO, RELEASE_TAG, APK_URL } from './version.js';
 
 // ============================================================ data
 const STORE_KEY = 'zikr.data';
@@ -214,7 +215,7 @@ function ring(done, total, size = 76) {
 }
 
 // ============================================================ state & routing
-const S = { tab: 'today', date: todayKey(), month: null, adhkarKind: null, flash: null };
+const S = { tab: 'today', date: todayKey(), month: null, adhkarKind: null, flash: null, update: null };
 const root = document.getElementById('root');
 
 function go(tab) {
@@ -325,7 +326,7 @@ function viewToday() {
   });
   S.flash = null;
 
-  return h('main', { class: 'view' }, hero, strip,
+  return h('main', { class: 'view' }, hero, updateBanner(), strip,
     isFuture ? h('p', { class: 'note' }, 'ده يوم لسه مجاش، تقدر تشوف المواعيد بس.') : null,
     h('div', { class: 'cards' }, cards));
 }
@@ -558,14 +559,19 @@ function viewSettings() {
       h('details', { class: 'more' }, h('summary', null, 'تعديل المواعيد بالدقيقة'), h('p', { class: 'muted' }, 'لو مواعيد مسجدك مختلفة شوية، زوّد أو قلّل دقايق لكل صلاة.'), offsets)),
     h('section', { class: 'card' },
       h('div', { class: 'card-title' }, h('h3', null, 'التنبيهات')),
-      !native ? h('p', { class: 'note' }, 'التنبيهات بتشتغل في تطبيق الأندرويد بس.') : null,
-      row('bell', 'تنبيه مواعيد الصلاة', 'إشعار عند دخول وقت كل صلاة', sw(s.notifyPrayers, (v) => set({ notifyPrayers: v }), 'تنبيه مواعيد الصلاة')),
+      !native ? h('p', { class: 'note' }, 'التنبيهات والأذان بيشتغلوا في تطبيق الأندرويد بس. النسخة دي (للآيفون والمتصفح) فيها كل حاجة تانية.') : null,
+      native ? [row('bell', 'تنبيه مواعيد الصلاة', 'إشعار عند دخول وقت كل صلاة', sw(s.notifyPrayers, (v) => set({ notifyPrayers: v }), 'تنبيه مواعيد الصلاة')),
       row('mosque', 'صوت التنبيه', 'اسحب الإشعار عشان توقف الأذان', select(s.adhanSound, [['full', 'الأذان كامل'], ['short', 'الأذان مختصر (التكبير)'], ['default', 'صوت الإشعار العادي']], (v) => { stopPreview(); set({ adhanSound: v }); }, 'صوت التنبيه')),
       s.adhanSound !== 'default' ? h('div', { class: 'srow' }, h('span', { class: 'srow-ic' }, icon('play')), h('div', { class: 'srow-text' }, h('b', null, 'اسمع الأذان'), h('small', null, 'بصوت القارئ عاقب عزيز')), previewButton(s.adhanSound)) : null,
       row('clock', 'تذكير قبل الأذان', 'تنبيه خفيف قبل الأذان عشان تستعد', select(s.notifyBefore, [[0, 'من غير'], [5, 'قبلها بـ ٥ دقايق'], [10, 'قبلها بـ ١٠ دقايق'], [15, 'قبلها بـ ١٥ دقيقة'], [30, 'قبلها بنص ساعة']], (v) => set({ notifyBefore: Number(v) }), 'تذكير قبل الأذان')),
       row('beads', 'تذكير بالأذكار', 'الصباح بعد الفجر، والمساء بعد العصر', sw(s.notifyAdhkar, (v) => set({ notifyAdhkar: v }), 'تذكير بالأذكار')),
       row('stars', 'تذكير بقيام الليل', 'مع بداية الثلث الأخير من الليل', sw(s.notifyQiyam, (v) => set({ notifyQiyam: v }), 'تذكير بقيام الليل')),
-      exactRow),
+      exactRow] : null),
+    native ? h('section', { class: 'card' },
+      h('div', { class: 'card-title' }, h('h3', null, 'التحديثات')),
+      row('reset', `النسخة الحالية ${num(APP_VERSION.split('.')[0])}٫${num(APP_VERSION.split('.')[1])}`, S.update ? `فيه نسخة جديدة ${S.update}` : 'التطبيق بيدوّر على تحديث كل ما تفتحه',
+        S.update ? h('button', { class: 'pill-btn solid', type: 'button', onclick: downloadUpdate }, 'حمّل التحديث')
+          : h('button', { class: 'pill-btn solid', type: 'button', onclick: async (e) => { e.target.textContent = '...'; const v = await checkForUpdate(true); if (!v) toast('عندك أحدث نسخة'); rerender(); } }, 'تحقق'))) : installHint(),
     h('section', { class: 'card' },
       h('div', { class: 'card-title' }, h('h3', null, 'الشكل')),
       row('palette', 'المظهر', null, select(s.theme, [['auto', 'زي الموبايل'], ['light', 'فاتح'], ['dark', 'داكن']], (v) => { set({ theme: v }); applyTheme(); }, 'المظهر'))),
@@ -575,8 +581,47 @@ function viewSettings() {
       h('div', { class: 'card-actions' },
         h('button', { class: 'soft-btn', type: 'button', onclick: exportBackup }, icon('copy'), 'نسخ البيانات'),
         h('button', { class: 'soft-btn', type: 'button', onclick: importBackup }, icon('reset'), 'استرجاع نسخة'))),
-    h('p', { class: 'about' }, 'ذِكْر · الإصدار ١٫١', h('br'), '«أحب الأعمال إلى الله أدومها وإن قل»', h('br'),
+    h('p', { class: 'about' }, `ذِكْر · الإصدار ${APP_VERSION.split('.').map(num).join('٫')}`, h('br'), '«أحب الأعمال إلى الله أدومها وإن قل»', h('br'),
       h('small', null, 'صوت الأذان: Aaqib Azeez، من ويكيميديا كومنز، برخصة CC BY-SA 4.0')));
+}
+
+// ============================================================ updates (Android) and install (web)
+const newer = (a, b) => {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); }
+  return false;
+};
+// The latest APK is published as a GitHub release whose notes carry "version: x.y.z".
+async function checkForUpdate(manual = false) {
+  if (!isNative()) return null;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${RELEASE_TAG}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error(r.status);
+    const m = /version:\s*([\d.]+)/i.exec((await r.json()).body || '');
+    S.update = m && newer(m[1], APP_VERSION) ? m[1] : null;
+  } catch (_) { if (manual) toast('مقدرتش أوصل للإنترنت، جرّب تاني', 'error'); }
+  return S.update;
+}
+function downloadUpdate() {
+  toast('بيتحمّل التحديث… افتحه من الإشعارات وثبّته فوق النسخة القديمة');
+  setTimeout(() => { location.href = APK_URL; }, 600);
+}
+function updateBanner() {
+  if (!S.update) return null;
+  return h('button', { class: 'update', type: 'button', onclick: downloadUpdate },
+    h('span', { class: 'srow-ic ok' }, icon('reset')),
+    h('span', { class: 'srow-text' }, h('b', null, `نسخة جديدة متاحة (${S.update.split('.').map(num).join('٫')})`), h('small', null, 'اضغط هنا عشان تحمّلها، وبياناتك مش هتتمسح')),
+    icon('left'));
+}
+function installHint() {
+  const standalone = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) return null;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return h('section', { class: 'card' },
+    h('div', { class: 'card-title' }, h('h3', null, ios ? 'ثبّت التطبيق على الآيفون' : 'ثبّت التطبيق')),
+    h('p', { class: 'muted' }, ios
+      ? 'من Safari: اضغط زرار المشاركة (المربع اللي طالع منه سهم) تحت، وبعدين «إضافة إلى الشاشة الرئيسية» (Add to Home Screen). هيبقى ليه أيقونة ويفتح زي أي تطبيق، ويشتغل من غير نت.'
+      : 'من قايمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'));
 }
 
 // Play the chosen adhan inside the app so the user can hear it before choosing.
@@ -734,7 +779,7 @@ function welcome() {
   sh = sheet('أهلاً بيك في ذِكْر', h('div', { class: 'stack' },
     h('p', null, 'علّم على كل صلاة وسنة وذكر بتعمله، وفي آخر الشهر هتلاقي إجمالي اللي عملته واللي فاتك.'),
     h('label', { class: 'field' }, h('span', null, 'اختار مدينتك عشان مواعيد الصلاة'), sel),
-    h('p', { class: 'muted' }, 'هنطلب منك إذن الإشعارات عشان ننبهك بمواعيد الصلاة.'),
+    isNative() ? h('p', { class: 'muted' }, 'هنطلب منك إذن الإشعارات عشان ننبهك بمواعيد الصلاة.') : null,
     start));
 }
 
@@ -777,5 +822,12 @@ document.addEventListener('visibilitychange', () => {
   scheduleNotifications();
 });
 listenNotifications();
+if (isNative()) checkForUpdate().then((v) => { if (v) rerender(); });
+else if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // A new version took over: reload once so the page runs the new code.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !S.reloading) { S.reloading = true; location.reload(); } });
+}
 if (isFirstRun) setTimeout(welcome, 400);
 else scheduleNotifications();
