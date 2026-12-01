@@ -38,8 +38,11 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
-      - name: App icons
-        run: cp -r android-res/. android/app/src/main/res/
+      - name: App icons and adhan sounds
+        run: |
+          cp -r android-res/. android/app/src/main/res/
+          mkdir -p android/app/src/main/res/raw
+          cp www/sounds/*.ogg android/app/src/main/res/raw/
 
       - name: Copy web app into Android project
         run: npx cap sync android

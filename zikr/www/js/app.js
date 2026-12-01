@@ -6,7 +6,7 @@ const STORE_KEY = 'zikr.data';
 const DEFAULT_SETTINGS = {
   city: 'cairo', method: 'egypt', asr: 'shafii',
   offsets: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
-  notifyPrayers: true, notifyBefore: 0, notifyAdhkar: true, notifyQiyam: false,
+  notifyPrayers: true, adhanSound: 'full', notifyBefore: 0, notifyAdhkar: true, notifyQiyam: false,
   theme: 'auto',
 };
 
@@ -169,6 +169,8 @@ const ICONS = {
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   reset: '<path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  mosque: '<path d="M4 21V11m16 10V11M2 21h20"/><path d="M7 21v-7a5 5 0 0 1 10 0v7"/><path d="M12 9V6m0 0c-1 0-2-1-2-2s2-2 2-2 2 1 2 2-1 2-2 2z"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>',
+  play: '<path d="M8 5.5v13l11-6.5z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/>',
 };
 function icon(name, cls = '') {
@@ -216,6 +218,7 @@ const S = { tab: 'today', date: todayKey(), month: null, adhkarKind: null, flash
 const root = document.getElementById('root');
 
 function go(tab) {
+  if (tab !== 'settings') stopPreview();
   S.tab = tab;
   render();
   root.firstChild && root.firstChild.classList.add('enter');
@@ -557,7 +560,9 @@ function viewSettings() {
       h('div', { class: 'card-title' }, h('h3', null, 'التنبيهات')),
       !native ? h('p', { class: 'note' }, 'التنبيهات بتشتغل في تطبيق الأندرويد بس.') : null,
       row('bell', 'تنبيه مواعيد الصلاة', 'إشعار عند دخول وقت كل صلاة', sw(s.notifyPrayers, (v) => set({ notifyPrayers: v }), 'تنبيه مواعيد الصلاة')),
-      row('clock', 'التنبيه قبلها بـ', null, select(s.notifyBefore, [[0, 'في الوقت نفسه'], [5, '٥ دقايق'], [10, '١٠ دقايق'], [15, '١٥ دقيقة'], [30, 'نص ساعة']], (v) => set({ notifyBefore: Number(v) }), 'التنبيه قبلها')),
+      row('mosque', 'صوت التنبيه', 'اسحب الإشعار عشان توقف الأذان', select(s.adhanSound, [['full', 'الأذان كامل'], ['short', 'الأذان مختصر (التكبير)'], ['default', 'صوت الإشعار العادي']], (v) => { stopPreview(); set({ adhanSound: v }); }, 'صوت التنبيه')),
+      s.adhanSound !== 'default' ? h('div', { class: 'srow' }, h('span', { class: 'srow-ic' }, icon('play')), h('div', { class: 'srow-text' }, h('b', null, 'اسمع الأذان'), h('small', null, 'بصوت القارئ عاقب عزيز')), previewButton(s.adhanSound)) : null,
+      row('clock', 'تذكير قبل الأذان', 'تنبيه خفيف قبل الأذان عشان تستعد', select(s.notifyBefore, [[0, 'من غير'], [5, 'قبلها بـ ٥ دقايق'], [10, 'قبلها بـ ١٠ دقايق'], [15, 'قبلها بـ ١٥ دقيقة'], [30, 'قبلها بنص ساعة']], (v) => set({ notifyBefore: Number(v) }), 'تذكير قبل الأذان')),
       row('beads', 'تذكير بالأذكار', 'الصباح بعد الفجر، والمساء بعد العصر', sw(s.notifyAdhkar, (v) => set({ notifyAdhkar: v }), 'تذكير بالأذكار')),
       row('stars', 'تذكير بقيام الليل', 'مع بداية الثلث الأخير من الليل', sw(s.notifyQiyam, (v) => set({ notifyQiyam: v }), 'تذكير بقيام الليل')),
       exactRow),
@@ -570,7 +575,23 @@ function viewSettings() {
       h('div', { class: 'card-actions' },
         h('button', { class: 'soft-btn', type: 'button', onclick: exportBackup }, icon('copy'), 'نسخ البيانات'),
         h('button', { class: 'soft-btn', type: 'button', onclick: importBackup }, icon('reset'), 'استرجاع نسخة'))),
-    h('p', { class: 'about' }, 'ذِكْر · الإصدار ١٫٠', h('br'), '«أحب الأعمال إلى الله أدومها وإن قل»'));
+    h('p', { class: 'about' }, 'ذِكْر · الإصدار ١٫١', h('br'), '«أحب الأعمال إلى الله أدومها وإن قل»', h('br'),
+      h('small', null, 'صوت الأذان: Aaqib Azeez، من ويكيميديا كومنز، برخصة CC BY-SA 4.0')));
+}
+
+// Play the chosen adhan inside the app so the user can hear it before choosing.
+let preview = null;
+function stopPreview() { if (preview) { preview.pause(); preview = null; } }
+function previewButton(kind) {
+  const btn = h('button', { class: 'pill-btn solid', type: 'button' }, preview && !preview.paused ? 'إيقاف' : 'تشغيل');
+  btn.addEventListener('click', () => {
+    if (preview && !preview.paused) { stopPreview(); btn.textContent = 'تشغيل'; return; }
+    stopPreview();
+    preview = new Audio(kind === 'short' ? 'sounds/adhan_short.ogg' : 'sounds/adhan.ogg');
+    preview.addEventListener('ended', () => { btn.textContent = 'تشغيل'; preview = null; });
+    preview.play().then(() => { btn.textContent = 'إيقاف'; }, () => toast('مقدرتش أشغّل الصوت', 'error'));
+  });
+  return btn;
 }
 
 function applyTheme() {
@@ -627,7 +648,10 @@ let channelsReady = false;
 async function ensureChannels(ln) {
   if (channelsReady || !ln.createChannel) return;
   try {
-    await ln.createChannel({ id: 'prayers', name: 'مواعيد الصلاة', description: 'تنبيه عند دخول وقت كل صلاة', importance: 5, visibility: 1, vibration: true, lights: true, lightColor: '#2F7D4E' });
+    await ln.createChannel({ id: 'prayers', name: 'مواعيد الصلاة (صوت الإشعار)', description: 'تنبيه عند دخول وقت كل صلاة بصوت الإشعار العادي', importance: 5, visibility: 1, vibration: true, lights: true, lightColor: '#2F7D4E' });
+    // Android fixes a channel's sound when it is created, so every adhan choice has its own channel.
+    await ln.createChannel({ id: 'adhan_full', name: 'الأذان كامل', description: 'صوت الأذان كامل عند دخول وقت كل صلاة', sound: 'adhan.ogg', importance: 5, visibility: 1, vibration: true, lights: true, lightColor: '#2F7D4E' });
+    await ln.createChannel({ id: 'adhan_short', name: 'الأذان مختصر', description: 'التكبيرات الأولى من الأذان عند دخول وقت كل صلاة', sound: 'adhan_short.ogg', importance: 5, visibility: 1, vibration: true, lights: true, lightColor: '#2F7D4E' });
     await ln.createChannel({ id: 'reminders', name: 'الأذكار وقيام الليل', description: 'تذكير بأذكار الصباح والمساء وقيام الليل', importance: 4, visibility: 1, vibration: true });
     channelsReady = true;
   } catch (_) {}
@@ -662,11 +686,12 @@ async function doSchedule() {
       const d = addDays(new Date(), i);
       const t = timesFor(d);
       const id0 = 1000 + i * 20;
+      const channel = { full: 'adhan_full', short: 'adhan_short' }[s.adhanSound] || 'prayers';
       if (s.notifyPrayers) FIVE.forEach((pr, j) => {
-        const at = new Date(t[pr].getTime() - (s.notifyBefore || 0) * 60000);
-        if (at.getTime() <= now) return;
-        const title = s.notifyBefore ? `باقي ${num(s.notifyBefore)} دقايق على صلاة ${PRAYER_NAMES[pr]}` : `حان الآن موعد صلاة ${PRAYER_NAMES[pr]}`;
-        list.push({ ...base, id: id0 + j, channelId: 'prayers', title, body: `${PRAYER_NAMES[pr]} ${time(t[pr])} · ${city().name}`, schedule: { at, allowWhileIdle: true }, extra: { tab: 'today' } });
+        const at = t[pr];
+        if (at.getTime() > now) list.push({ ...base, id: id0 + j, channelId: channel, title: `حان الآن موعد أذان ${PRAYER_NAMES[pr]}`, body: `${PRAYER_NAMES[pr]} ${time(at)} · ${city().name}${channel === 'prayers' ? '' : ' · اسحب الإشعار عشان توقف الصوت'}`, schedule: { at, allowWhileIdle: true }, extra: { tab: 'today' } });
+        const pre = new Date(at.getTime() - (s.notifyBefore || 0) * 60000);
+        if (s.notifyBefore && pre.getTime() > now) list.push({ ...base, id: id0 + 5 + j, channelId: 'reminders', title: `باقي ${num(s.notifyBefore)} دقايق على أذان ${PRAYER_NAMES[pr]}`, body: `${PRAYER_NAMES[pr]} ${time(at)} · استعد للصلاة`, schedule: { at: pre, allowWhileIdle: true }, extra: { tab: 'today' } });
       });
       if (s.notifyAdhkar) {
         const m = new Date(t.fajr.getTime() + 25 * 60000), e = new Date(t.asr.getTime() + 25 * 60000);

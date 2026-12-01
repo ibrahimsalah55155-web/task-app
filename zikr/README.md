@@ -6,7 +6,7 @@
 - **أذكار الصباح والمساء** كاملة بعدّاد لكل ذكر، ولما تخلّصها بتتعلّم لوحدها في يومك.
 - كل يوم له صفحته بالتاريخ الميلادي والهجري، وتقدر ترجع لأي يوم فات وتعلّم عليه.
 - **الإحصائيات الشهرية**: كام فرض/سنة/نافلة/ذكر عملت وكام فاتك، لكل بند لوحده، وتقويم ملوّن بأيام الشهر.
-- **تنبيهات** بمواعيد الصلاة (وممكن قبلها بدقايق)، وتذكير بالأذكار وقيام الليل.
+- **الأذان**: مع دخول وقت كل صلاة بيطلع إشعار بصوت الأذان (كامل أو مختصر أو صوت الإشعار العادي)، ومعاه تذكير اختياري قبل الأذان بدقايق، وتذكير بالأذكار وقيام الليل.
 - المواعيد بتتحسب على الموبايل من غير نت (الهيئة المصرية العامة للمساحة افتراضياً)، ومعاها مدن مصر وبعض المدن العربية، وتعديل بالدقيقة لكل صلاة.
 - كل البيانات على الموبايل نفسه، ومعاها نسخ واسترجاع احتياطي.
 
@@ -28,3 +28,7 @@ cd android && ./gradlew assembleDebug
 ```
 
 Preview in a browser: `npm run serve` and open http://localhost:5174 (notifications only work in the APK).
+
+## Credits
+
+Adhan recording: [The Adhan - Muslim Call to Prayer - Aaqib Azeez](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3) by Atcovi, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `www/sounds/adhan.ogg` and `adhan_short.ogg` are trimmed, loudness-normalised mono re-encodes of it and are shared under the same license.
