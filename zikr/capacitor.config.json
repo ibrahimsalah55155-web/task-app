@@ -1,0 +1,18 @@
+{
+  "appId": "app.zikr.prayers",
+  "appName": "ذكر",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#3E2617"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_zikr",
+      "iconColor": "#2F7D4E"
+    }
+  }
+}
